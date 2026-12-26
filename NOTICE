@@ -1,0 +1,24 @@
+Sarita Sim
+Copyright 2026 the Sarita project authors
+
+The systems, variables, ports, connections, stores, simulation loop and configuration files in dynamics/src/, and reference values in dynamics/tests/swift_*_parity.rs and dynamics/tests/common/:
+Derived from PySim (https://github.com/aldebjer/pysim),
+Copyright (c) 2014-2016, SSPA Sweden AB, BSD-3-Clause (LICENSES/pysim.txt).
+Changed: ported from C++ and Python to Swift, and from Swift to Rust; defects fixed, snapshots and typed errors added.
+
+The models and expected values in the files dynamics/tests/mirror_composite_spring.rs, dynamics/tests/swift_config_files.rs
+and tests/hybrid_support/pid.rs, in the configuration files under dynamics/tests/fixtures/swift_config/, and in the function
+networked_pid_scenario in tests/scenario_support/mod.rs:
+Derived from PySim's own tests, pysim/tests/ (https://github.com/aldebjer/pysim),
+Copyright (c) 2014-2016, SSPA Sweden AB, BSD-3-Clause (LICENSES/pysim.txt).
+Changed: ported from Python to Swift, and from Swift to Rust; run by event handlers and scenario documents too.
+
+The steppers, the error measure and the step-size control in dynamics/src/ode/, without the function interpolate_dopri5 (see below):
+Derived from Boost.Numeric.Odeint (https://github.com/boostorg/odeint),
+Copyright 2010-2015 Karsten Ahnert, Mario Mulansky, Christoph Koke, BSL-1.0 (LICENSES/boost.txt).
+Changed: rewritten in Swift, and from Swift in Rust; guards against non-finite values and stalled steps added.
+
+The dense output, the function interpolate_dopri5 in dynamics/src/ode/dopri5.rs, which follows the function CONTD5 and its coefficients:
+Derived from DOPRI5 (dopri5.f) by E. Hairer and G. Wanner (http://www.unige.ch/~hairer/software.html),
+Copyright (c) 2004, Ernst Hairer, BSD-2-Clause (LICENSES/hairer.txt).
+Changed: interpolate_dopri5 was rewritten from Fortran in Swift, and from Swift in Rust; the place is kept inside the step.

@@ -1,0 +1,19 @@
+{
+  "systems" : {
+    "vdp" : {
+      "connections" : [
+
+      ],
+      "inputs" : {
+        "a" : 1.234,
+        "b" : 0.10000000000000001
+      },
+      "module" : "pysim.systems.defaultsystemcollection1",
+      "stores" : [
+        "x",
+        "y"
+      ],
+      "type" : "VanDerPol"
+    }
+  }
+}

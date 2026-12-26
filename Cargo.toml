@@ -1,0 +1,59 @@
+[package]
+name = "sarita-sim"
+version = "0.1.0"
+edition = "2024"
+authors = ["globalflea <globalflea@users.noreply.github.com>"]
+description = "Deterministic Discrete Event Simulation (DEVS) & Virtual Mesh Kernel in Rust 2024"
+license = "Apache-2.0"
+repository = "https://github.com/globalflea/sarita-sim"
+readme = "README.md"
+publish = false
+
+[features]
+# Empty: the `wal` feature pulls in Tokio, so it must be asked for (decision D3).
+default = []
+wal = ["sarita-core/async"]
+# The checkpoint journal and recovery (P4c): synchronous, on sarita-core's `SyncSegmentedWALWriter`; no Tokio.
+journal = []
+# The hybrid (DEVS + continuous) bridge (P6a, P6b): `src/hybrid/`, on the dynamics crate with its exact serde forms.
+hybrid = ["dep:sarita-sim-dynamics", "sarita-sim-dynamics/serde"]
+# Scenarios as data (feature `scenario`): the scenario, expression and monitor documents and their interpreter
+# (`src/scenario/`), safe Rust. Exact float parsing so that a number in a document is the double it spells.
+scenario = [
+    "hybrid",
+    "sarita-sim-dynamics/serde",
+    "dep:serde_path_to_error",
+    "serde_json/float_roundtrip",
+]
+# The C interface of a scenario run (`src/ffi/`), on sarita-core's helpers. Functions
+# are `extern "C"` without `#[no_mangle]`: the umbrella crate `sarita-ffi` exports them.
+ffi = ["scenario", "sarita-core/ffi"]
+# The wall-clock pacer (P8a, decision D6): `src/pacer/`, outside the kernel, the wall clock injected.
+pacer = []
+# The benchmark binary `sarita-sim-cli` (P8a): what its four benchmarks need.
+cli = ["hybrid"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+# JSON paths in scenario parse errors (feature `scenario`).
+serde_path_to_error = { version = "0.1", optional = true }
+# The generator, collections and WAL record types are synchronous; the opt-in `wal` feature adds the Tokio WAL
+# reader and writer re-exports.
+sarita-core = { git = "https://github.com/globalflea/sarita-core", tag = "v0.1.0", default-features = false }
+# The continuous-time engine; only with feature `hybrid` (the default build does not compile it).
+sarita-sim-dynamics = { path = "dynamics", optional = true }
+
+[lib]
+name = "sarita_sim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sarita-sim-cli"
+path = "src/bin/sarita_sim_cli/main.rs"
+required-features = ["cli"]
+
+[dev-dependencies]
+# Property-based gates (online monitor agrees with the offline evaluator); run with a fixed seed.
+proptest = { version = "1.11", default-features = false, features = ["std"] }

@@ -1,0 +1,56 @@
+# trace data module                          expected
+FutureEventListTraceData_rs_sample          accept
+FutureEventListTraceData_rs_tamper_count    reject 4
+FutureEventListTraceData_rs_random_01       accept
+FutureEventListTraceData_rs_random_02       accept
+FutureEventListTraceData_rs_random_03       accept
+FutureEventListTraceData_rs_random_04       accept
+FutureEventListTraceData_rs_random_05       accept
+FutureEventListTraceData_rs_random_06       accept
+FutureEventListTraceData_rs_random_07       accept
+FutureEventListTraceData_rs_random_08       accept
+FutureEventListTraceData_rs_random_09       accept
+FutureEventListTraceData_rs_random_10       accept
+FutureEventListTraceData_rs_random_11       accept
+FutureEventListTraceData_rs_random_12       accept
+FutureEventListTraceData_rs_random_13       accept
+FutureEventListTraceData_rs_random_14       accept
+FutureEventListTraceData_rs_random_15       accept
+FutureEventListTraceData_rs_random_16       accept
+FutureEventListTraceData_rs_random_17       accept
+FutureEventListTraceData_rs_random_18       accept
+FutureEventListTraceData_rs_random_19       accept
+FutureEventListTraceData_rs_random_20       accept
+TimelineScrubTraceData_rs_nominal           accept
+TimelineScrubTraceData_rs_no_keyframe       accept
+TimelineScrubTraceData_rs_paused_scrub      accept
+TimelineScrubTraceData_rs_draws             accept
+TimelineScrubTraceData_rs_draws_paused      accept
+TimelineScrubTraceData_rs_draws_no_kf       accept
+TimelineScrubTraceData_rs_tamper_skip_event reject 4
+HybridBoundaryLoopTraceData_rs_bouncing_ball            accept
+HybridBoundaryLoopTraceData_rs_networked_pid            accept
+HybridBoundaryLoopTraceData_rs_stop_resume              accept
+HybridBoundaryLoopTraceData_rs_zeno_ping_pong           accept
+HybridBoundaryLoopTraceData_rs_keyframes                accept
+HybridBoundaryLoopTraceData_rs_observer_stop            accept
+HybridBoundaryLoopTraceData_rs_event_in_past            accept
+HybridBoundaryLoopTraceData_rs_fixture_stop_resume      accept
+HybridBoundaryLoopTraceData_rs_fixture_observer_stop    accept
+HybridBoundaryLoopTraceData_rs_fixture_zeno             accept
+HybridBoundaryLoopTraceData_rs_tamper_missing_sample    reject 4
+HybridBoundaryLoopTraceData_rs_tamper_sample_index      reject 2
+HybridBoundaryLoopTraceData_rs_sliced_networked_pid     accept
+HybridScrubTraceData_rs_scrub_bouncing_ball             accept
+HybridScrubTraceData_rs_scrub_to_keyframe               accept
+HybridScrubTraceData_rs_scrub_two_back                  accept
+HybridScrubTraceData_rs_scrub_forward                   accept
+HybridScrubTraceData_rs_scrub_choice_oracle             accept
+HybridScrubTraceData_rs_scrub_paused_scrub              accept
+HybridScrubTraceData_rs_scrub_second_caller             accept
+HybridScrubTraceData_rs_scrub_before_run                accept
+HybridScrubTraceData_rs_fixture_nominal                 accept
+HybridScrubTraceData_rs_fixture_two_callers             accept
+HybridScrubTraceData_rs_scrub_tamper_replay_mismatch    reject 19
+HybridScrubTraceData_rs_scrub_sliced_forward            accept
+HybridScrubTraceData_rs_scrub_tamper_keyframe_lkf       reject 3

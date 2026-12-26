@@ -1,0 +1,91 @@
+{
+  "systems" : {
+    "controlled_spring" : {
+      "connections" : [
+
+      ],
+      "in_ports" : {
+        "amp" : {
+          "connections" : [
+            {
+              "input" : "amplitude",
+              "subsystem" : "wave_sys"
+            }
+          ],
+          "description" : "amplitude of wave",
+          "type" : "scalar",
+          "value" : 50
+        }
+      },
+      "inputs" : {
+        "amp" : 50
+      },
+      "module" : "pysim.compositesystem",
+      "out_ports" : {
+        "out" : {
+          "connections" : [
+            {
+              "output" : "x1",
+              "subsystem" : "msd"
+            }
+          ],
+          "description" : "position",
+          "type" : "scalar",
+          "value" : 1
+        },
+        "signal" : {
+          "connections" : [
+            {
+              "output" : "signal",
+              "subsystem" : "wave_sys"
+            }
+          ],
+          "description" : "signal from wave",
+          "type" : "scalar",
+          "value" : 0
+        }
+      },
+      "stores" : [
+        "out"
+      ],
+      "subsystems" : {
+        "msd" : {
+          "connections" : [
+
+          ],
+          "inputs" : {
+            "b" : 80,
+            "f" : 0,
+            "k" : 50,
+            "m" : 50
+          },
+          "module" : "pysim.systems.defaultsystemcollection1",
+          "stores" : [
+            "x1"
+          ],
+          "type" : "MassSpringDamper"
+        },
+        "wave_sys" : {
+          "connections" : [
+            [
+              "signal",
+              "msd",
+              "f"
+            ]
+          ],
+          "inputs" : {
+            "amplitude" : 50,
+            "freq" : 0.10000000000000001,
+            "phaseRad" : 0
+          },
+          "module" : "pysim.systems.defaultsystemcollection1",
+          "stores" : [
+
+          ],
+          "type" : "SquareWave"
+        }
+      },
+      "type" : "CompositeSystem"
+    }
+  }
+}

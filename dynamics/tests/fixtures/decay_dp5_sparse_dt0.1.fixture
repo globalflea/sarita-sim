@@ -1,0 +1,28 @@
+# recorded by sarita-sim-cli export-fixtures (Swift Sarita Sim)
+# swift_commit recorded dirty recorded
+# platform recorded
+# swift recorded
+fixture 1
+problem decay
+solver dp5
+dense false
+start 0000000000000000
+end 4008666666666666
+dt 3fb999999999999a
+abs 3ddb7cdfd9d7bdbb
+rel 3f1a36e2eb1c432d
+x0 3ff0000000000000
+observe 0000000000000000 3ff0000000000000
+step 0000000000000000 3fb999999999999a accepted 3fecf46d99fe0a23
+observe 3fb999999999999a 3fecf46d99fe0a23
+step 3fb999999999999a 3fe0000000000000 accepted 3fe18fe86c8abe8a
+observe 3fe3333333333333 3fe18fe86c8abe8a
+step 3fe3333333333333 3fe3c80365900ee2 accepted 3fd2ee2cb7ce40fc
+observe 3ff37d9b4c61a10a 3fd2ee2cb7ce40fc
+step 3ff37d9b4c61a10a 3fe3c80365900ee2 accepted 3fc467bae18da3aa
+observe 3ffd619cff29a87b 3fc467bae18da3aa
+step 3ffd619cff29a87b 3fe3c80365900ee2 accepted 3fb5feb32aeb9d12
+observe 4003a2cf58f8d7f6 3fb5feb32aeb9d12
+step 4003a2cf58f8d7f6 3fe30e5c35b639c0 accepted 3fa8407020e9e64f
+observe 4008666666666666 3fa8407020e9e64f
+final 3fa8407020e9e64f

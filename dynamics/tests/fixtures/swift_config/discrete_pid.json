@@ -1,0 +1,51 @@
+{
+  "systems" : {
+    "pid" : {
+      "connections" : [
+        [
+          "outsig",
+          "plant",
+          "f"
+        ]
+      ],
+      "inputs" : {
+        "antiwindup" : 0,
+        "d" : 0.01,
+        "dsig" : 0,
+        "i" : 0.29999999999999999,
+        "insig" : 1,
+        "p" : 2.5,
+        "plim" : 10,
+        "refsig" : 1,
+        "stepsize" : 0.050000000000000003
+      },
+      "module" : "pysim.systems.defaultsystemcollection1",
+      "stores" : [
+        "outsig",
+        "iPart"
+      ],
+      "type" : "DiscretePID"
+    },
+    "plant" : {
+      "connections" : [
+        [
+          "x1",
+          "pid",
+          "insig"
+        ]
+      ],
+      "inputs" : {
+        "b" : 0.69999999999999996,
+        "f" : 0,
+        "k" : 50,
+        "m" : 2
+      },
+      "module" : "pysim.systems.defaultsystemcollection1",
+      "stores" : [
+        "x1",
+        "x2"
+      ],
+      "type" : "MassSpringDamper"
+    }
+  }
+}

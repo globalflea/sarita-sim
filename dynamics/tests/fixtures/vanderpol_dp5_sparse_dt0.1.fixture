@@ -1,0 +1,32 @@
+# recorded by sarita-sim-cli export-fixtures (Swift Sarita Sim)
+# swift_commit recorded dirty recorded
+# platform recorded
+# swift recorded
+fixture 1
+problem vanderpol
+solver dp5
+dense false
+start 0000000000000000
+end 4008666666666666
+dt 3fb999999999999a
+abs 3ddb7cdfd9d7bdbb
+rel 3f1a36e2eb1c432d
+x0 3ff0000000000000 0000000000000000
+observe 0000000000000000 3ff0000000000000 0000000000000000
+step 0000000000000000 3fb999999999999a accepted 3ff197482f0c71ae 3fbae060071e9087
+observe 3fb999999999999a 3ff197482f0c71ae 3fbae060071e9087
+step 3fb999999999999a 3fd34a7eabb7db3b accepted 3ff599ab43ef1ae4 3fde8b1bcf9007bc
+observe 3fd9b0e5121e41a2 3ff599ab43ef1ae4 3fde8b1bcf9007bc
+step 3fd9b0e5121e41a2 3fda197e63023ce8 accepted 3ff43f5a5205d052 3ff08db07a69c120
+observe 3fe9e531ba903f45 3ff43f5a5205d052 3ff08db07a69c120
+step 3fe9e531ba903f45 3fda197e63023ce8 accepted 3fe1d1595200090c 3ff6b132db6b5f70
+observe 3ff378f87608aedc 3fe1d1595200090c 3ff6b132db6b5f70
+step 3ff378f87608aedc 3fda197e63023ce8 accepted bfc107fe567e9364 3ff7ec07b4c0e1ce
+observe 3ff9ff580ec93e16 bfc107fe567e9364 3ff7ec07b4c0e1ce
+step 3ff9ff580ec93e16 3fda197e63023ce8 accepted bfe222463626d234 3ff58a611da551ec
+observe 400042dbd3c4e6a8 bfe222463626d234 3ff58a611da551ec
+step 400042dbd3c4e6a8 3fdb453b16ba4cc2 accepted bfee3a69f382eef0 3ff06930f4ade121
+observe 4003ab83369c3040 bfee3a69f382eef0 3ff06930f4ade121
+step 4003ab83369c3040 3fe2eb8cbf28d898 accepted bffc3d5e06aecc38 3fd02cc959d49160
+observe 4008666666666666 bffc3d5e06aecc38 3fd02cc959d49160
+final bffc3d5e06aecc38 3fd02cc959d49160
